@@ -1,0 +1,676 @@
+
+<!-- =========================
+     INDEX.HTML — PART 1/7
+     (HEAD, STYLES, LAYOUT, NAV, PLACEHOLDERS)
+     احفظ هذا الملف كـ index.html ثم الصق الأجزاء التالية بعده بترتيبها
+   ========================= -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الموسوعة الإسلامية — محفوظه لحقوق@2025</title>
+
+  <!-- ======================
+       التصميم العام (CSS)
+       ====================== -->
+  <style>
+    :root{
+      --bg:#071a14;
+      --panel:#0b2b21;
+      --glass:rgba(255,255,255,0.03);
+      --accent:#b8892b;
+      --muted:#9fb3aa;
+      --txt:#eef5ec;
+      --card-radius:14px;
+      --max-width:1150px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:"Noto Kufi Arabic", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;background:linear-gradient(180deg,var(--bg),#03120f);color:var(--txt);}
+    a{color:inherit;text-decoration:none}
+    /* header */
+    header.site-header{position:sticky;top:0;z-index:80;padding:14px;background:linear-gradient(90deg, rgba(0,0,0,0.18), rgba(255,255,255,0.01));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.02);display:flex;align-items:center;gap:12px}
+    .brand{display:flex;flex-direction:column}
+    .brand h1{margin:0;font-size:20px;color:var(--accent)}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+    nav.topnav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    nav.topnav a{padding:8px 12px;border-radius:10px;color:var(--txt);background:transparent;font-weight:700;opacity:.95}
+    nav.topnav a.active{background:rgba(184,137,43,0.12);color:var(--accent)}
+    /* layout */
+    .wrap{max-width:var(--max-width);margin:18px auto;display:grid;grid-template-columns:300px 1fr;gap:18px;padding:8px}
+    @media(max-width:980px){.wrap{grid-template-columns:1fr;padding:12px}}
+    aside.sidebar{background:var(--panel);padding:16px;border-radius:var(--card-radius);height:calc(100vh - 120px);overflow:auto;border:1px solid rgba(255,255,255,0.02)}
+    main.content{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:var(--card-radius);min-height:70vh}
+    footer.site-footer{text-align:center;padding:14px;color:var(--muted);font-size:13px}
+    .card{background:rgba(255,255,255,0.01);padding:14px;border-radius:12px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.02)}
+    .list-link{display:block;padding:8px;border-radius:8px;color:var(--txt);margin-bottom:6px}
+    .list-link:hover{background:var(--glass)}
+    /* Quran / Ayah / Hadith text */
+    .quran-text{font-size:20px;line-height:1.9;text-align:right}
+    .ayah{display:block;margin:6px 0;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01)}
+    .hadith{padding:10px;border-radius:10px;background:rgba(255,255,255,0.01);margin-bottom:10px}
+    .dua{padding:10px;border-radius:10px;background:rgba(255,255,255,0.01);margin-bottom:10px}
+    /* ayat ul-kursi highlight */
+    .ayat-box{border:3px solid var(--accent);padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(184,137,43,0.06), rgba(255,255,255,0.01));box-shadow:0 10px 30px rgba(0,0,0,0.45)}
+    .ayat-text{font-size:24px;line-height:1.8;text-align:center;font-weight:700}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{padding:8px 12px;border-radius:10px;background:var(--accent);color:#06120a;border:none;font-weight:800;cursor:pointer}
+    .sec-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .muted{color:var(--muted);font-size:13px}
+    /* responsive print */
+    @media print{ header.site-header, aside.sidebar, nav.topnav{display:none!important} body{background:#fff;color:#000} .ayat-text{font-size:18px} }
+  </style>
+</head>
+<body>
+  <!-- ========= Header / Nav ========= -->
+  <header class="site-header">
+    <div class="brand">
+      <h1>الموسوعة الإسلاميه-
+        جميع الحقوق محفوظه لصالح التقني adam mohamed</h1>
+      <p class="muted">مكتبة القرآن — الأحاديث — الأدعية — السيرة — أدوات عملية</p>
+    </div>
+
+    <nav class="topnav" id="mainNav">
+      <a href="#home" class="active">الرئيسية</a>
+      <a href="#quran">القرآن</a>
+      <a href="#ayak">آية الكرسي</a>
+      <a href="#ahadith">الأحاديث</a>
+      <a href="#duas">الأدعية</a>
+      <a href="#seerah">السيرة</a>
+      <a href="#qibla">القبلة</a>
+      <a href="#prayer">مواقيت الصلاة</a>
+      <a href="#import">استيراد/تصدير</a>
+    </nav>
+  </header>
+
+  <!-- ========= Main layout ========= -->
+  <div class="wrap">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="الشريط الجانبي">
+      <div class="card">
+        <strong>الفهرس السريع</strong>
+        <p class="muted">انتقل لأي قسم بسهولة</p>
+      </div>
+
+      <div class="card">
+        <h4 class="sec-title"><span>السور (20)</span><span class="muted"></span></h4>
+        <div id="surahIndex" class="surah-list"></div>
+      </div>
+
+      <div class="card">
+        <h4 class="sec-title"><span>الأقسام</span></h4>
+        <a class="list-link" href="#ayak">آية الكرسي — صفحة مميزة</a>
+        <a class="list-link" href="#ahadith">قائمة الأحاديث</a>
+        <a class="list-link" href="#duas">الأدعية</a>
+        <a class="list-link" href="#seerah">السيرة</a>
+        <a class="list-link" href="#qibla">اتجاه القبلة</a>
+        <a class="list-link" href="#prayer">مواقيت الصلاة</a>
+      </div>
+
+      <div class="card">
+        <h4 class="sec-title"><span>تصدير / استيراد</span></h4>
+        <div class="muted">يمكنك استيراد JSON أو تنزيل نسخة من البيانات</div>
+        <div style="margin-top:8px" class="controls">
+          <input id="fileInput" type="file" accept="application/json" style="flex:1;padding:8px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--txt)"/>
+          <button id="btnImport" class="btn">استيراد</button>
+        </div>
+        <div style="margin-top:10px" class="controls">
+          <button id="btnExportJSON" class="btn">تنزيل JSON</button>
+          <button id="btnExportHTML" class="btn">تنزيل HTML مضمّن</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4 class="sec-title"><span>عن الموقع</span></h4>
+        <p class="muted">ملف واحد HTML — متجاوب — يعمل محليًا</p>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <main class="content" id="app">
+      <!-- PART: HOME (سيُستبدل بالعرض الديناميكي) -->
+      <section id="homeSection" class="card">
+        <div class="sec-title">
+          <h2>مرحبًا بك في الموسوعة الإسلامية</h2>
+          <div class="muted">نسخة ملف واحد، شاملة ومتكاملة</div>
+        </div>
+
+        <p class="muted">استخدم الشريط العلوي أو القائمة للانتقال إلى أي قسم. سيحمل كل قسم محتواه مباشرة داخل هذه الصفحة.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <div class="card">
+            <h3>آية الكرسي</h3>
+            <p class="muted">صفحة مميزة لآية الكرسي: طباعة، نسخ، ومشاركة</p>
+            <div style="margin-top:8px"><button class="btn" id="openAyatBtn">عرض آية الكرسي</button></div>
+          </div>
+          <div class="card">
+            <h3>الأحاديث</h3>
+            <p class="muted">30 حديثًا مختارًا من الصحيحين</p>
+            <div style="margin-top:8px"><button class="btn" id="openHadithsBtn">افتح الأحاديث</button></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Placeholders for parts to be appended below by you when pasting next parts -->
+      <!-- PART: <! =========================
+     PART 2/7 — QURAN (20 سور) + Ayat al-Kursi
+     الصقه مكان: <! PART: QURAN will be inserted here -->
+   
+<script>
+  // ---------------- بيانات القرآن (السور 20 سوره تقريبا) وآية الكرسي ----------------
+  (function(){
+    const Q = {
+      surahIndex: [
+        'التين','العلق','القدر',' ','الزلزلة','العاديات','','التكاثر','العصر','الهمزة',
+        '','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'
+      ],
+      surahs: {
+        "95": {name:"التين", arabic:
+`وَالتِّينِ وَالزَّيْتُونِ
+وَطُورِ سِينِينَ
+وَهَـٰذَا الْبَلَدِ الْأَمِينِ
+لَقَدْ خَلَقْنَا الْإِنسَانَ فِي أَحْسَنِ تَقْوِيمٍ
+ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ
+إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ`},
+        "96": {name:"العلق", arabic:
+`اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ
+خَلَقَ الإِنسَانَ مِنْ عَلَقٍ
+اقْرَأْ وَرَبُّكَ الأَكْرَمُ
+الَّذِي عَلَّمَ بِالْقَلَمِ
+عَلَّمَ الإِنسَانَ مَا لَمْ يَعْلَمْ
+كَلَّا إِنَّ الإِنسَانَ لَيَطْغَىٰ
+أَن رَّآهُ اسْتَغْنَىٰ
+إِنَّ إِلَىٰ رَبِّكَ الرُّجْعَىٰ`},
+        "97": {name:"القدر", arabic:
+`إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ
+وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ
+لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ
+تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِمْ مِنْ كُلِّ أَمْرٍ
+سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ`},
+
+        "99": {name:"الزلزلة", arabic:
+`إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا
+وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا
+وَقَالَ الْإِنسَانُ مَا لَهَا
+يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا
+بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا`},
+        "100": {name:"العاديات", arabic:
+`وَالْعَادِيَاتِ ضَبْحًا
+فَالْمُورِيَاتِ قَدْحًا
+فَالْمُغِيرَاتِ صُبْحًا
+فَأَثَرْنَ بِهِ نَقْعًا
+إِنَ الإِنسَانَ لِرَبِّهِ لَكَنُوا أَدْرَاك
+يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ
+وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنْفُوشِ`},
+        "102": {name:"التكاثر", arabic:
+`أَلْهَاكُمُ التَّكَاثُرُ
+حَتَّى زُرْتُمُ الْمَقَابِرَ
+كَلَّا سَوْفَ تَعْلَمُونَ
+ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ`},
+        "103": {name:"العصر", arabic:
+`وَالْعَصْرِ
+إِنَّ الْإِنسَانَ لَفِي خُسْرٍ
+إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ`},
+        "104": {name:"الهمزة", arabic:
+`وَيْلٌ لِكُلِّ هُمَزَةٍ لُمَزَةٍ
+الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ
+يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَه`},
+        "105": {name:"الفيل", arabic:
+`أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ
+أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ
+وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ`},
+        "106": {name:"قريش", arabic:
+`لِإِيلَـفِ قُرَيْشٍ
+إِيلَـفِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ
+فَلْيَعْبُدُوا رَبَّ هَذَا الْبَيْتِ`},
+        "107": {name:"الماعون", arabic:
+`أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ
+فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ
+وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ`},
+        "108": {name:"الكوثر", arabic:
+`إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ
+فَصَلِّ لِرَبِّكَ وَانْحَرْ
+إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ`},
+        "109": {name:"الكافرون", arabic:
+`قُلْ يَا أَيُّهَا الْكَافِرُونَ
+لَا أَعْبُدُ مَا تَعْبُدُونَ
+وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ`},
+        "110": {name:"النصر", arabic:
+`إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ
+وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا`},
+        "112": {name:"الإخلاص", arabic:
+`قُلْ هُوَ اللَّهُ أَحَدٌ
+اللَّهُ الصَّمَدُ
+لَمْ يَلِدْ وَلَمْ يُولَدْ
+وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ`},
+        "113": {name:"الفلق", arabic:
+`قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ
+مِنْ شَرِّ مَا خَلَقَ
+وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ
+وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ
+وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ`},
+        "114": {name:"الناس", arabic:
+`قُلْ أَعُوذُ بِرَبِّ النَّاسِ
+مَلِكِ النَّاسِ
+إِلَٰهِ النَّاسِ
+مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ
+الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ` }
+      },
+      ayatulkursi: {
+        title: 'آية الكرسي — البقرة:255',
+        text: `اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ`
+      }
+    };
+
+    // ---------- Render surah index in sidebar ----------
+    function populateSurahIndex(){
+      const el = document.getElementById('surahIndex');
+      if(!el) return;
+      el.innerHTML = '';
+      Q.surahIndex.forEach((name, i)=>{
+        const id = 95 + i;
+        const a = document.createElement('a');
+        a.href = '#surah'+id;
+        a.className = 'list-link';
+        a.textContent = id + ' — ' + name;
+        a.addEventListener('click',(e)=>{ e.preventDefault(); location.hash = '#surah'+id; });
+        el.appendChild(a);
+      });
+    }
+    populateSurahIndex();
+
+    // ---------- Render Quran main ----------
+    function renderQuran(){
+      const container = document.createElement('section');
+      container.className = 'dynamic-section';
+      container.id = 'quranSection';
+      let html = `<div class="sec-title"><h2>القرآن الكريم — السور ()</h2><div class="muted">الخاصة بالمصحف المضمّن</div></div>`;
+      html += `<div class="card"><p class="muted">اضغط على اسم السورة لعرض النص الكامل أدناه.</p></div>`;
+      Q.surahIndex.forEach((name, i)=>{
+        const id = 95 + i;
+        const s = Q.surahs[String(id)];
+        html += `<details class="card"><summary style="font-weight:800">${id} — ${s.name}</summary><div class="quran-text" style="margin-top:10px">`;
+        const lines = s.arabic.split('\n').filter(Boolean);
+        lines.forEach((ln, idx)=> html += `<div class="ayah">${ln} <span class="muted">(${idx+1})</span></div>`);
+        html += `</div></details>`;
+      });
+      // Ayat al-Kursi link
+      html += `<div class="card"><h3>آية الكرسي — صفحة مميزة</h3><p class="muted">يمكنك الذهاب مباشرة لصفحة آية الكرسي من القائمة أو عرضها هنا:</p><div style="margin-top:8px"><button class="btn" onclick="renderAyatKursi()">عرض آية الكرسي</button></div></div>`;
+      container.innerHTML = html;
+      // remove previous if exists and append
+      const app = document.getElementById('app');
+      let old = document.getElementById('quranSection');
+      if(old) old.remove();
+      app.appendChild(container);
+    }
+
+    // ---------- Render Ayat al-Kursi (mimicked page) ----------
+    function renderAyatKursi(){
+      const app = document.getElementById('app');
+      // hide any sections first
+      app.querySelectorAll('.dynamic-section').forEach(el=> el.style.display='none');
+      // create or show ayat section
+      let sec = document.getElementById('ayakSection');
+      if(!sec){
+        sec = document.createElement('section');
+        sec.className = 'dynamic-section';
+        sec.id = 'ayakSection';
+        sec.innerHTML = `
+          <div class="ayat-box">
+            <div class="ayat-text">${Q.ayatulkursi.text}</div>
+            <div class="ayat-meta muted" style="margin-top:12px;text-align:center">سورة البقرة — آية 255</div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+              <button class="btn" onclick="printAyat()">طباعة</button>
+              <button class="btn" onclick="copyAyat()">نسخ الآية</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('app').appendChild(sec);
+      } else {
+        sec.style.display = 'block';
+      }
+      // activate nav
+      document.querySelectorAll('nav.topnav a').forEach(a=> a.classList.toggle('active', a.getAttribute('href')==='#ayak'));
+    }
+    window.renderAyatKursi = renderAyatKursi;
+
+    function printAyat(){ window.print(); }
+    function copyAyat(){ navigator.clipboard?.writeText(Q.ayatulkursi.text).then(()=> alert('تم نسخ آية الكرسي')).catch(()=> alert('فشل النسخ')); }
+
+    // ---------- Surah deep links handler ----------
+    function handleHashForSurah(hash){
+      // hash like "surah95" or "surah100"
+      if(!hash.startsWith('surah')) return false;
+      const id = hash.replace('surah','');
+      // ensure quran section exists
+      renderQuran();
+      // locate the details element for that surah and open it and scroll into view
+      setTimeout(()=>{
+        const app = document.getElementById('app');
+        const summaries = app.querySelectorAll('#quranSection details summary');
+        summaries.forEach(s=>{
+          if(s.textContent.trim().startsWith(id+' ')){
+            const det = s.parentElement;
+            det.open = true;
+            s.scrollIntoView({behavior:'smooth',block:'center'});
+          } else {
+            s.parentElement.open = false;
+          }
+        });
+      },50);
+      return true;
+    }
+
+    // ---------- Expose renderSection for router ----------
+    window.renderSection = function(hash){
+      const app = document.getElementById('app');
+      // hide home
+      app.querySelector('#homeSection').style.display = 'none';
+      // handle specific
+      if(!hash || hash==='home'){ app.querySelector('#homeSection').style.display='block'; return; }
+      if(hash==='quran'){ renderQuran(); return; }
+      if(hash==='ayak'){ renderAyatKursi(); return; }
+      if(hash.startsWith('surah')){ if(handleHashForSurah(hash)) return; }
+      // otherwise fallback to showing home
+      app.querySelector('#homeSection').style.display = 'block';
+    };
+
+    // Initialize: if current hash is quran or surah*, render it
+    const current = location.hash.replace('#','');
+    if(current.startsWith('surah') || current==='quran' || current==='ayak') window.renderSection(current);
+  })();
+</script>
+ 
+      <!-- PART: <!-- =========================
+      PART 3: Ahadeeth
+========================= -->
+<section id="ahadith" class="page hidden">
+  <h2>الأحاديث النبوية</h2>
+  <div class="card">
+    <p class="meta">30 حديثًا صحيحًا من كتب السنة.</p>
+    <div class="quran-text">
+      <p class="ayah">قال رسول الله ﷺ: "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى." (متفق عليه)</p>
+      <p class="ayah">قال رسول الله ﷺ: "الدين النصيحة." (رواه مسلم)</p>
+      <p class="ayah">قال رسول الله ﷺ: "المسلم من سلم المسلمون من لسانه ويده." (متفق عليه)</p>
+      <p class="ayah">قال رسول الله ﷺ: "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه." (متفق عليه)</p>
+      <p class="ayah">قال رسول الله ﷺ: "من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت." (متفق عليه)</p>
+      <p class="ayah">قال رسول الله ﷺ: "من صلى البردين دخل الجنة." (متفق عليه)</p>
+      <p class="ayah">قال رسول الله ﷺ: "الطهور شطر الإيمان." (رواه مسلم)</p>
+      <p class="ayah">قال رسول الله ﷺ: "تبسمك في وجه أخيك صدقة." (رواه الترمذي)</p>
+      <p class="ayah">قال رسول الله ﷺ: "أحب الأعمال إلى الله أدومها وإن قل." (متفق عليه)</p>
+      <p class="ayah">قال رسول الله ﷺ: "يسروا ولا تعسروا، وبشروا ولا تنفروا." (متفق عليه)</p>
+      <p class="ayah">قال رسول الله ﷺ: "لا ضرر ولا ضرار." (رواه ابن ماجه)</p>
+      <p class="ayah">قال رسول الله ﷺ: "من سلك طريقاً يلتمس فيه علماً سهّل الله له به طريقاً إلى الجنة." (رواه مسلم)</p>
+      <p class="ayah">قال رسول الله ﷺ: "الكلمة الطيبة صدقة." (متفق عليه)</p>
+      <p class="ayah">قال رسول الله ﷺ: "إن الله يحب إذا عمل أحدكم عملاً أن يتقنه." (رواه البيهقي)</p>
+      <p class="ayah">قال رسول الله ﷺ: "من لا يَرحم لا يُرحم." (متفق عليه)</p>
+      <p class="ayah">قال رسول الله ﷺ: "من حسن إسلام المرء تركه ما لا يعنيه." (رواه الترمذي)</p>
+      <p class="ayah">قال رسول الله ﷺ: "الدعاء هو العبادة." (رواه الترمذي)</p>
+      <p class="ayah">قال رسول الله ﷺ: "اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن." (رواه الترمذي)</p>
+      <p class="ayah">قال رسول الله ﷺ: "الراحمون يرحمهم الرحمن." (رواه الترمذي)</p>
+      <p class="ayah">قال رسول الله ﷺ: "لا تغضب." (متفق عليه)</p>
+      <p class="ayah">قال رسول الله ﷺ: "أفضل الصدقة سقي الماء." (رواه أحمد)</p>
+      <p class="ayah">قال رسول الله ﷺ: "خيركم من تعلم القرآن وعلمه." (رواه البخاري)</p>
+      <p class="ayah">قال رسول الله ﷺ: "المؤمن القوي خير وأحب إلى الله من المؤمن الضعيف." (رواه مسلم)</p>
+      <p class="ayah">قال رسول الله ﷺ: "أقرب ما يكون العبد من ربه وهو ساجد." (رواه مسلم)</p>
+      <p class="ayah">قال رسول الله ﷺ: "من صمت نجا." (رواه الترمذي)</p>
+      <p class="ayah">قال رسول الله ﷺ: "من يرد الله به خيراً يفقهه في الدين." (متفق عليه)</p>
+      <p class="ayah">قال رسول الله ﷺ: "الرفق لا يكون في شيء إلا زانه، ولا ينزع من شيء إلا شانه." (رواه مسلم)</p>
+      <p class="ayah">قال رسول الله ﷺ: "إن الله كتب الإحسان على كل شيء." (رواه مسلم)</p>
+      <p class="ayah">قال رسول الله ﷺ: "أحب الناس إلى الله أنفعهم للناس." (رواه الطبراني)</p>
+      <p class="ayah">قال رسول الله ﷺ: "من دل على خير فله مثل أجر فاعله." (رواه مسلم)</p>
+    </div>
+  </div>
+</section>
+ 
+      <!-- PART:  <!-- =========================
+      PART 4: Adhkar & Duas
+========================= -->
+<section id="duas" class="page hidden">
+  <h2>الأدعية والأذكار</h2>
+
+  <div class="card">
+    <h3>الأدعية (30 دعاء)</h3>
+    <div class="quran-text">
+      <p class="ayah">اللهم اغفر لي ذنبي كله دقه وجله، أوله وآخره، علانيته وسره.</p>
+      <p class="ayah">اللهم إني ظلمت نفسي ظلماً كثيراً، ولا يغفر الذنوب إلا أنت؛ فاغفر لي مغفرة من عندك.</p>
+      <p class="ayah">اللهم تب عليّ إنك أنت التواب الرحيم.</p>
+      <p class="ayah">اللهم إني أعوذ بك من الكفر والفقر، ومن عذاب القبر.</p>
+      <p class="ayah">اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي.</p>
+      <p class="ayah">اللهم اجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذهاب همي.</p>
+      <p class="ayah">اللهم اغفر لوالدي وارحمهما كما ربياني صغيراً.</p>
+      <p class="ayah">اللهم اجعلني من التوابين، واجعلني من المتطهرين.</p>
+      <p class="ayah">اللهم إني أسألك العفو والعافية في الدنيا والآخرة.</p>
+      <p class="ayah">اللهم اجعل آخر كلامنا من الدنيا شهادة أن لا إله إلا الله وأن محمداً رسول الله.</p>
+      <p class="ayah">اللهم ارزقني حسن الخاتمة.</p>
+      <p class="ayah">اللهم ارزقني الفردوس الأعلى بلا حساب ولا عذاب.</p>
+      <p class="ayah">اللهم اجعل عملي كله صالحاً ولوجهك خالصاً ولا تجعل فيه لأحد غيرك شيئاً.</p>
+      <p class="ayah">اللهم اشرح لي صدري ويسر لي أمري.</p>
+      <p class="ayah">اللهم اجعلني من المقيمين الصلاة ومن ذريتي.</p>
+      <p class="ayah">اللهم ارزقني بر والدي أحياءً وأمواتاً.</p>
+      <p class="ayah">اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً.</p>
+      <p class="ayah">اللهم وفقني لما تحب وترضى.</p>
+      <p class="ayah">اللهم اجعلني سبباً في هداية الناس.</p>
+      <p class="ayah">اللهم اجعلني شاكراً لنعمتك، مثنياً بها عليك، قابلاً لها.</p>
+      <p class="ayah">اللهم اجعلني من الذاكرين لك كثيراً والذاكرات.</p>
+      <p class="ayah">اللهم اجعلنا من ورثة جنة النعيم.</p>
+      <p class="ayah">اللهم اجعلني من الآمنين يوم الفزع الأكبر.</p>
+      <p class="ayah">اللهم اجعلني ثابتاً على الحق حتى ألقاك.</p>
+      <p class="ayah">اللهم ارزقني قلباً خاشعاً ولساناً ذاكراً.</p>
+      <p class="ayah">اللهم اغفر للمؤمنين والمؤمنات والمسلمين والمسلمات الأحياء منهم والأموات.</p>
+      <p class="ayah">اللهم اجعلني رفيق النبي ﷺ في الفردوس الأعلى.</p>
+      <p class="ayah">اللهم ارزقني حبك وحب من يحبك وحب عمل يقربني إلى حبك.</p>
+      <p class="ayah">اللهم اجعل عملي خالصاً لوجهك الكريم.</p>
+      <p class="ayah">اللهم اجعلني من الذين لا خوف عليهم ولا هم يحزنون.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>الأذكار (30 ذكر)</h3>
+    <div class="quran-text">
+      <p class="ayah">سبحان الله.</p>
+      <p class="ayah">الحمد لله.</p>
+      <p class="ayah">لا إله إلا الله.</p>
+      <p class="ayah">الله أكبر.</p>
+      <p class="ayah">لا حول ولا قوة إلا بالله.</p>
+      <p class="ayah">سبحان الله وبحمده.</p>
+      <p class="ayah">سبحان الله العظيم.</p>
+      <p class="ayah">أستغفر الله العظيم.</p>
+      <p class="ayah">اللهم صل وسلم على نبينا محمد.</p>
+      <p class="ayah">حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.</p>
+      <p class="ayah">لا إله إلا أنت سبحانك إني كنت من الظالمين.</p>
+      <p class="ayah">رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.</p>
+      <p class="ayah">اللهم بارك على محمد وعلى آل محمد.</p>
+      <p class="ayah">اللهم إني أعوذ بك من الهم والحزن.</p>
+      <p class="ayah">اللهم إني أعوذ بك من العجز والكسل.</p>
+      <p class="ayah">اللهم إني أعوذ بك من الجبن والبخل.</p>
+      <p class="ayah">اللهم إني أعوذ بك من غلبة الدين وقهر الرجال.</p>
+      <p class="ayah">اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك.</p>
+      <p class="ayah">اللهم إني أسألك العفو والعافية.</p>
+      <p class="ayah">اللهم أعني على ذكرك وشكرك وحسن عبادتك.</p>
+      <p class="ayah">يا حي يا قيوم برحمتك أستغيث.</p>
+      <p class="ayah">أصبحنا وأصبح الملك لله.</p>
+      <p class="ayah">أمسينا وأمسى الملك لله.</p>
+      <p class="ayah">اللهم بك أصبحنا وبك أمسينا.</p>
+      <p class="ayah">اللهم اجعل يومنا هذا خير يوم مر بنا.</p>
+      <p class="ayah">اللهم إني أسألك خير هذا اليوم فتحه ونصره.</p>
+      <p class="ayah">سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك.</p>
+      <p class="ayah">اللهم لا تجعل الدنيا أكبر همنا.</p>
+      <p class="ayah">اللهم لا تكلني إلى نفسي طرفة عين.</p>
+      <p class="ayah">اللهم إني أعوذ بك من فتنة المحيا والممات.</p>
+    </div>
+  </div>
+</section>
+   
+      <!-- PART:  =========================
+      PART 5: Seerah Nabawiyyah
+========================= -->
+<section id="seerah" class="page hidden">
+  <h2>السيرة النبوية</h2>
+
+  <div class="card">
+    <h3>الميلاد والنشأة</h3>
+    <p class="quran-text">
+      وُلد النبي محمد ﷺ في مكة المكرمة عام الفيل، ونشأ يتيماً حيث توفي والده قبل ولادته، ثم توفيت والدته وهو في سن مبكرة. كفله جده عبد المطلب ثم عمه أبو طالب.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>البعثة</h3>
+    <p class="quran-text">
+      بعثه الله تعالى بالرسالة وهو في سن الأربعين، حيث نزل عليه جبريل عليه السلام بالوحي في غار حراء، وكانت أول آية: <br>
+      <span class="ayah">﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾ (العلق: 1).</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>الهجرة</h3>
+    <p class="quran-text">
+      هاجر النبي ﷺ من مكة إلى المدينة المنورة بعد اشتداد أذى قريش، وكانت الهجرة حدثاً عظيماً في تاريخ الإسلام، ومنها بدأ بناء الدولة الإسلامية.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>الغزوات</h3>
+    <p class="quran-text">
+      قاد النبي ﷺ عدة غزوات دفاعية عن الإسلام منها: بدر، أحد، الأحزاب، فتح مكة. وكانت كلها لنصرة دين الله ونشر العدل.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>الوفاة</h3>
+    <p class="quran-text">
+      توفي النبي محمد ﷺ في المدينة المنورة في السنة الحادية عشرة للهجرة عن عمر 63 عاماً، بعد أن أدى الأمانة وبلغ الرسالة ونصح الأمة.
+    </p>
+  </div>
+</section>
+ 
+      <!-- PART: <!-- =========================
+      PART 6: Prayer Times & Qibla
+========================= -->
+<section id="prayer" class="page hidden">
+  <h2>مواقيت الصلاة واتجاه القبلة</h2>
+
+  <div class="card">
+    <h3>مواقيت الصلاة</h3>
+    <div id="prayer-times" class="quran-text">
+      <p>جاري تحديد موقعك وعرض المواقيت...</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>اتجاه القبلة</h3>
+    <button onclick="getQibla()">عرض اتجاه القبلة</button>
+    <div id="qibla" class="quran-text"></div>
+  </div>
+</section>
+
+<script>
+  // === جلب مواقيت الصلاة حسب الموقع ===
+  function getPrayerTimes(lat, lon) {
+    fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=5`)
+      .then(res => res.json())
+      .then(data => {
+        const timings = data.data.timings;
+        document.getElementById("prayer-times").innerHTML = `
+          <p>الفجر: ${timings.Fajr}</p>
+          <p>الشروق: ${timings.Sunrise}</p>
+          <p>الظهر: ${timings.Dhuhr}</p>
+          <p>العصر: ${timings.Asr}</p>
+          <p>المغرب: ${timings.Maghrib}</p>
+          <p>العشاء: ${timings.Isha}</p>
+        `;
+      })
+      .catch(() => {
+        document.getElementById("prayer-times").innerHTML = `<p>تعذر جلب المواقيت</p>`;
+      });
+  }
+
+  // === تحديد الموقع الجغرافي ===
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(position => {
+      getPrayerTimes(position.coords.latitude, position.coords.longitude);
+    }, () => {
+      document.getElementById("prayer-times").innerHTML = `<p>لم يتم السماح بالوصول للموقع.</p>`;
+    });
+  }
+
+  // === حساب اتجاه القبلة ===
+  function getQibla() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(position => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        const kaabaLat = 21.4225 * Math.PI/180;
+        const kaabaLon = 39.8262 * Math.PI/180;
+        const userLat = lat * Math.PI/180;
+        const userLon = lon * Math.PI/180;
+
+        const y = Math.sin(kaabaLon - userLon) * Math.cos(kaabaLat);
+        const x = Math.cos(userLat)*Math.sin(kaabaLat) - Math.sin(userLat)*Math.cos(kaabaLat)*Math.cos(kaabaLon - userLon);
+        const qiblaDir = Math.atan2(y, x) * 180/Math.PI;
+
+        document.getElementById("qibla").innerHTML = `
+          <p>اتجاه القبلة من موقعك: <b>${qiblaDir.toFixed(2)}°</b> شمالاً</p>
+        `;
+      });
+    }
+  }
+</script>
+ 
+      <!-- PART: PRAYER will be inserted here -->
+      <!-- PART: SCRIPTS will be inserted at end -->
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    &copy; 2025 — الموسوعة الإسلامية — ملف واحد
+  </footer>
+
+  <!-- ============= Router basic (will be enhanced by later scripts) ============= -->
+  <script>
+    (function(){
+      const navLinks = document.querySelectorAll('nav.topnav a');
+      const sideLinks = document.querySelectorAll('aside a.list-link');
+      function setActive(hash){
+        navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')===('#'+hash)));
+      }
+      function go(hash){
+        location.hash = '#'+hash;
+      }
+      // basic nav clicks
+      navLinks.forEach(a=> a.addEventListener('click', (e)=>{
+        e.preventDefault(); const h = a.getAttribute('href').replace('#',''); setActive(h); window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }));
+      sideLinks.forEach(a=> a.addEventListener('click', (e)=>{ e.preventDefault(); const h = a.getAttribute('href').replace('#',''); location.hash = '#'+h; }));
+      // open from buttons
+      document.getElementById('openAyatBtn').addEventListener('click', ()=>{ location.hash='#ayak'; });
+      document.getElementById('openHadithsBtn').addEventListener('click', ()=>{ location.hash='#ahadith'; });
+
+      // Basic router (placeholder) — full router logic will be appended in final script part.
+      window.addEventListener('hashchange', ()=> {
+        const hash = location.hash.replace('#','') || 'home';
+        setActive(hash);
+        // if later scripts define window.renderSection, call it; otherwise show loader text
+        if(window.renderSection) return window.renderSection(hash);
+        const app = document.getElementById('app');
+        app.querySelectorAll('section, .dynamic-section').forEach(el=> el.style.display = 'none');
+        // try to show any element with id = hash + 'Section'
+        const el = document.getElementById(hash+'Section');
+        if(el){ el.style.display = 'block'; return; }
+        // fallback
+        app.querySelector('#homeSection').style.display = 'block';
+      });
+
+      // initial trigger
+      if(!location.hash) location.hash = '#home';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    })();
+  </script>
+
+  
+       
+       
+</body>
+</html>
